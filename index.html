@@ -74,6 +74,24 @@
         <li><b>1.12</b><span>SourceMod</span></li>
         <li><b>LAC</b><span>анти-чит</span></li>
       </ul>
+
+      <div class="live is-unknown" id="live" aria-live="polite">
+        <div class="live__bar">
+          <span class="live__dot" aria-hidden="true"></span>
+          <span class="live__state" id="live-state">Проверяем статус сервера…</span>
+          <span class="live__updated" id="live-updated"></span>
+        </div>
+        <div class="live__details" id="live-facts" hidden>
+          <div class="live__fact"><span>Карта</span><b id="live-map">—</b></div>
+          <div class="live__fact"><span>Режим</span><b id="live-mode">—</b></div>
+          <div class="live__fact"><span>Игроки</span><b id="live-players">—</b></div>
+          <div class="live__fact"><span>Боты</span><b id="live-bots">—</b></div>
+        </div>
+        <div class="live__players" id="live-players-row" hidden>
+          <span class="live__players-label">Сейчас играют:</span>
+          <span class="live__names" id="live-names"></span>
+        </div>
+      </div>
     </div>
   </section>
 
