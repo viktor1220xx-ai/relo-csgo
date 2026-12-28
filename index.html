@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RELO CS:GO — LAN-сервер CS:GO Legacy</title>
+  <meta name="description" content="RELO CS:GO — LAN-сервер CS:GO Legacy: Deathmatch, Competitive 3x3 и Casual. Скины, анти-чит, админ-меню. Подключение через Radmin VPN. Донат-роли VIP, ADMIN и ADMIN+.">
+  <meta name="theme-color" content="#0b0f14">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a class="logo" href="#home" aria-label="RELO CS:GO — на главную">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+      </span>
+      <span class="logo__text">RELO <b>CS:GO</b></span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Основная навигация">
+      <a href="#server" class="nav__link">Сервер</a>
+      <a href="#connect" class="nav__link">Подключение</a>
+      <a href="#donate" class="nav__link">Донат</a>
+      <a href="#creator" class="nav__link">Создатель</a>
+      <a href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener" class="nav__link nav__link--gh">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </nav>
+
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="home">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__inner">
+      <div class="hero__badge"><span class="dot"></span> LAN · Radmin VPN · SourceMod 1.12</div>
+      <h1 class="hero__title">RELO <span>CS:GO</span></h1>
+      <p class="hero__subtitle">
+        Локальный сервер CS:GO Legacy для своих: Deathmatch, Competitive&nbsp;3×3 и Casual,
+        скины и ножи, анти-чит и админ-панель. Заходи по Radmin VPN — без всяких регистраций.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#connect" class="btn btn--primary">Как подключиться</a>
+        <a href="#donate" class="btn btn--ghost">Донат и роли</a>
+      </div>
+
+      <div class="ipbar" role="group" aria-label="Адрес сервера">
+        <div class="ipbar__item">
+          <span class="ipbar__label">Radmin VPN</span>
+          <code class="ipbar__value" id="ip-radmin">26.64.128.28:27015</code>
+          <button class="copy-btn" data-copy="26.64.128.28:27015" data-copy-label="IP скопирован">Копировать</button>
+        </div>
+        <div class="ipbar__item">
+          <span class="ipbar__label">Локальная сеть</span>
+          <code class="ipbar__value" id="ip-lan">192.168.50.89:27015</code>
+          <button class="copy-btn" data-copy="192.168.50.89:27015" data-copy-label="IP скопирован">Копировать</button>
+        </div>
+      </div>
+
+      <ul class="hero__stats">
+        <li><b>3</b><span>режима игры</span></li>
+        <li><b>до 20</b><span>игроков</span></li>
+        <li><b>1.12</b><span>SourceMod</span></li>
+        <li><b>LAC</b><span>анти-чит</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= SERVER INFO ================= -->
+  <section class="section" id="server">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__kicker">Информация</span>
+        <h2 class="section__title">О сервере</h2>
+        <p class="section__lead">Сервер собран на CS:GO Legacy (build 8802) и работает на своём железе. Никаких лагов, читеров и платных ключей.</p>
+      </div>
+
+      <div class="grid grid--3 modes">
+        <article class="card mode reveal">
+          <div class="mode__tag">Deathmatch</div>
+          <h3 class="card__title">Мясо без раундов</h3>
+          <p class="card__text">Классический дезматч: все против всех, бомбы нет, респавн мгновенный. Идеально размяться и вспомнить прицел.</p>
+          <ul class="facts">
+            <li><span>Игроков</span><b>до 10</b></li>
+            <li><span>Карта</span><b>de_mirage</b></li>
+            <li><span>Тикрейт</span><b>64</b></li>
+            <li><span>Боты</span><b>до 3</b></li>
+          </ul>
+        </article>
+
+        <article class="card mode mode--featured reveal">
+          <div class="mode__tag mode__tag--hot">Competitive 3×3</div>
+          <h3 class="card__title">Честный матч с бомбой</h3>
+          <p class="card__text">Соревновательный режим с закупкой, бомбой и раундами. Команды 3 на 3, банк пополняется, раунд — 1:55.</p>
+          <ul class="facts">
+            <li><span>Игроков</span><b>до 6</b></li>
+            <li><span>Карта</span><b>de_mirage</b></li>
+            <li><span>Тикрейт</span><b>128</b></li>
+            <li><span>Старт</span><b>$8000</b></li>
+          </ul>
+        </article>
+
+        <article class="card mode reveal">
+          <div class="mode__tag">Casual</div>
+          <h3 class="card__title">Большая тусовка</h3>
+          <p class="card__text">Casual-режим для компании: до 20 слотов, дружественный огонь по настройкам, динамичные раунды на de_dust2.</p>
+          <ul class="facts">
+            <li><span>Игроков</span><b>до 20</b></li>
+            <li><span>Карта</span><b>de_dust2</b></li>
+            <li><span>Тикрейт</span><b>128</b></li>
+            <li><span>Старт</span><b>$800</b></li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="grid grid--3 features">
+        <article class="card feature reveal">
+          <div class="card__icon card__icon--orange">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 17l5-5-5-5M12 19h8"/></svg>
+          </div>
+          <h3 class="card__title">Скины и ножи</h3>
+          <p class="card__text">Плагин <b>Weapons &amp; Knives</b>: любой скин, нож, перчатки, StatTrak и неймтег. В чате: <code>!ws</code>, <code>!knife</code>, <code>!seed</code>, <code>!nametag</code>.</p>
+        </article>
+
+        <article class="card feature reveal">
+          <div class="card__icon card__icon--green">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v5c0 4.4-2.9 8.3-7 10-4.1-1.7-7-5.6-7-10V6l7-3zM9 12l2 2 4-4"/></svg>
+          </div>
+          <h3 class="card__title">Анти-чит</h3>
+          <p class="card__text"><b>Little Anti-Cheat 1.7.4</b> следит за bhop, аимлоком, fast-duck и подозрительными квaрами. Автобан за детект — читерам тут не рады.</p>
+        </article>
+
+        <article class="card feature reveal">
+          <div class="card__icon card__icon--blue">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v5c0 4.6-3.4 8.6-8 9.9C7.4 20.6 4 16.6 4 12V7l8-4z"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M9.5 12.5l2 2 3.5-3.5"/></svg>
+          </div>
+          <h3 class="card__title">Админ-панель</h3>
+          <p class="card__text">Встроенное меню SourceMod: <code>!admin</code> в чате или <code>sm_admin</code> в консоли. Кик, бан, мут, слэй, смена карты — всё в пару кликов.</p>
+        </article>
+
+        <article class="card feature reveal">
+          <div class="card__icon card__icon--purple">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 20h8M12 16v4"/></svg>
+          </div>
+          <h3 class="card__title">Технологии</h3>
+          <p class="card__text"><b>MetaMod:Source 1.12</b> + <b>SourceMod 1.12</b> + <b>PTaH 1.1.4</b>. Автообновления отключены — сервер не падает из-за внешних сбоев.</p>
+        </article>
+
+        <article class="card feature reveal">
+          <div class="card__icon card__icon--yellow">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.3l6.1-.7L12 3z"/></svg>
+          </div>
+          <h3 class="card__title">Карты</h3>
+          <p class="card__text">Активный пул: <b>de_mirage</b>, <b>de_dust2</b>, <b>de_inferno</b>, <b>de_nuke</b>, <b>de_train</b>, <b>de_dust</b>. Карта меняется через админ-меню или голосование.</p>
+        </article>
+
+        <article class="card feature reveal">
+          <div class="card__icon card__icon--pink">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5v14"/></svg>
+          </div>
+          <h3 class="card__title">Свои правила</h3>
+          <p class="card__text">Лёгкий сервер без тяжёлых модов: быстрая загрузка, стабильный тикрейт и никаких принудительных плагинов, ломающих игру.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONNECT ================= -->
+  <section class="section section--alt" id="connect">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__kicker">Подключение</span>
+        <h2 class="section__title">Как зайти на сервер</h2>
+        <p class="section__lead">Сервер доступен через <b>Radmin VPN</b> — бесплатную виртуальную сеть. Пять минут на установку, и ты в игре.</p>
+      </div>
+
+      <div class="connect">
+        <div class="steps reveal">
+          <article class="step">
+            <div class="step__num">1</div>
+            <div class="step__body">
+              <h3>Установи Radmin VPN</h3>
+              <p>Скачай бесплатную программу с официального сайта и установи. После запуска появится виртуальный адаптер Radmin VPN.</p>
+              <a class="btn btn--sm btn--ghost" href="https://www.radmin-vpn.com/ru/" target="_blank" rel="noopener">Скачать Radmin VPN ↗</a>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">2</div>
+            <div class="step__body">
+              <h3>Присоединись к сети</h3>
+              <p>В Radmin VPN нажми <b>«Сеть» → «Присоединиться к сети»</b> и введи:</p>
+              <div class="kv">
+                <div class="kv__row">
+                  <span class="kv__label">Имя сети</span>
+                  <code class="kv__val">CS:GO-Lan</code>
+                  <button class="copy-btn" data-copy="CS:GO-Lan" data-copy-label="Имя сети скопировано">Копировать</button>
+                </div>
+                <div class="kv__row">
+                  <span class="kv__label">Пароль</span>
+                  <code class="kv__val">123456</code>
+                  <button class="copy-btn" data-copy="123456" data-copy-label="Пароль скопирован">Копировать</button>
+                </div>
+              </div>
+              <p class="hint">Пароль может не запрашиваться — тогда просто подтверди вход.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">3</div>
+            <div class="step__body">
+              <h3>Проверь, что сеть работает</h3>
+              <p>В списке Radmin VPN должен появиться компьютер создателя с адресом <code>26.64.128.28</code>. Если его нет — проверь введённое имя сети и интернет.</p>
+            </div>
+          </article>
+
+          <article class="step">
+            <div class="step__num">4</div>
+            <div class="step__body">
+              <h3>Запусти CS:GO и заходи</h3>
+              <p>Открой консоль клавишей <code>~</code> и введи команду:</p>
+              <div class="cmdbox">
+                <code id="connect-cmd">connect 26.64.128.28:27015</code>
+                <button class="copy-btn copy-btn--accent" data-copy="connect 26.64.128.28:27015" data-copy-label="Команда скопирована">Копировать</button>
+              </div>
+              <p class="hint">Можно добавить сервер в «Избранное» — тогда он всегда будет под рукой.</p>
+            </div>
+          </article>
+        </div>
+
+        <aside class="connect__side reveal">
+          <div class="card sidecard">
+            <h3 class="card__title">Другие адреса</h3>
+            <p class="card__text">Если ты в одной локальной сети с сервером или подключён через ZeroTier:</p>
+            <div class="addrlist">
+              <div class="addr">
+                <span>Локальная сеть (LAN)</span>
+                <code>192.168.50.89:27015</code>
+                <button class="copy-btn" data-copy="192.168.50.89:27015" data-copy-label="IP скопирован">Копировать</button>
+              </div>
+              <div class="addr">
+                <span>ZeroTier</span>
+                <code>10.242.85.30:27015</code>
+                <button class="copy-btn" data-copy="10.242.85.30:27015" data-copy-label="IP скопирован">Копировать</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card sidecard sidecard--warn">
+            <h3 class="card__title">Если не заходит</h3>
+            <ul class="checklist checklist--warn">
+              <li>Сервер должен быть <b>запущен</b> создателем — порт 27015. Если консоль пишет <code>Connection failed</code>, подожди или напиши админу.</li>
+              <li>Проверь, что Radmin VPN подключён и в списке есть <code>26.64.128.28</code>.</li>
+              <li>Играй с того же ПК, где стоит сервер? Сначала запусти <b>сервер</b>, потом <b>игру</b> — иначе клиент займёт порт 27015.</li>
+              <li>Не используй старый адрес <code>192.168.50.20</code> — он больше не актуален.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DONATE ================= -->
+  <section class="section" id="donate">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__kicker">Поддержка проекта</span>
+        <h2 class="section__title">Донат и роли</h2>
+        <p class="section__lead">Хочешь больше возможностей и помочь серверу жить? Выбери роль — она выдаётся на 30 дней и активируется вручную.</p>
+      </div>
+
+      <div class="grid grid--3 roles">
+        <article class="card role reveal">
+          <div class="role__top">
+            <span class="role__badge role__badge--vip">VIP</span>
+            <div class="role__price"><b>149</b><span>₽ / 30 дней</span></div>
+          </div>
+          <p class="role__tagline">Для тех, кто хочет выделяться и заходить без очереди.</p>
+          <ul class="checklist">
+            <li>Уникальный префикс <b>VIP</b> в чате</li>
+            <li>Приоритетный слот на сервере</li>
+            <li>Все скины, ножи и перчатки <code>!ws</code>, <code>!knife</code></li>
+            <li>StatTrak, float, сид и неймтег <code>!seed</code>, <code>!nametag</code></li>
+            <li>Поддержка развития сервера</li>
+          </ul>
+          <a href="#donate-contact" class="btn btn--ghost btn--full">Выбрать VIP</a>
+        </article>
+
+        <article class="card role role--featured reveal">
+          <div class="ribbon">Популярный</div>
+          <div class="role__top">
+            <span class="role__badge role__badge--admin">ADMIN</span>
+            <div class="role__price"><b>299</b><span>₽ / 30 дней</span></div>
+          </div>
+          <p class="role__tagline">Помогаешь серверу и хочешь следить за порядком? Это твой выбор.</p>
+          <ul class="checklist">
+            <li>Всё из роли <b>VIP</b></li>
+            <li>Админ-меню <code>!admin</code> / <code>sm_admin</code></li>
+            <li>Кик, бан, мут, слэй, телепорт</li>
+            <li>Смена карты и голосования</li>
+            <li>Иммунитет от наказаний других админов</li>
+          </ul>
+          <a href="#donate-contact" class="btn btn--primary btn--full">Выбрать ADMIN</a>
+        </article>
+
+        <article class="card role reveal">
+          <div class="role__top">
+            <span class="role__badge role__badge--adminplus">ADMIN+</span>
+            <div class="role__price"><b>499</b><span>₽ / 30 дней</span></div>
+          </div>
+          <p class="role__tagline">Максимальные права и участие в жизни сервера.</p>
+          <ul class="checklist">
+            <li>Всё из роли <b>ADMIN</b></li>
+            <li>Полные права (root) на сервере</li>
+            <li>Управление бан-листом и настройками</li>
+            <li>Супер-иммунитет и расширенные команды</li>
+            <li>Помощь в развитии сервера и учёт пожеланий</li>
+          </ul>
+          <a href="#donate-contact" class="btn btn--ghost btn--full">Выбрать ADMIN+</a>
+        </article>
+      </div>
+
+      <div class="donate-contact card reveal" id="donate-contact">
+        <div>
+          <h3 class="card__title">Как получить роль</h3>
+          <p class="card__text">Напиши создателю сервера — укажи свой игровой ник, выбранную роль и удобный способ связи. Оплата и выдача роли происходят вручную, без автоматических списаний.</p>
+        </div>
+        <div class="donate-contact__actions">
+          <a class="btn btn--primary" href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">Написать на GitHub ↗</a>
+          <span class="or">или</span>
+          <span class="nick-chip">в игре: <b>&amp;MiKoZz!</b></span>
+        </div>
+      </div>
+
+      <p class="donate-note">Донат — добровольная поддержка сервера. Цены и состав ролей могут меняться; актуальные условия уточняй у создателя.</p>
+    </div>
+  </section>
+
+  <!-- ================= CREATOR ================= -->
+  <section class="section section--alt" id="creator">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__kicker">О проекте</span>
+        <h2 class="section__title">Создатели сервера</h2>
+        <p class="section__lead">Сервер и этот сайт — результат союза человека и искусственного интеллекта.</p>
+      </div>
+
+      <div class="grid grid--2 creators">
+        <article class="card creator reveal">
+          <div class="creator__avatar creator__avatar--human" aria-hidden="true">&amp;M</div>
+          <div class="creator__info">
+            <span class="creator__role">Создатель и владелец сервера</span>
+            <h3 class="creator__name">&amp;MiKoZz!</h3>
+            <p class="card__text">Идейный вдохновитель и хозяин RELO CS:GO: придумал сервер, собрал и настроил его, тестирует режимы и плагины, ведёт проект и остаётся на связи с игроками.</p>
+            <div class="creator__links">
+              <a class="btn btn--sm btn--ghost" href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">GitHub профиль ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card creator reveal">
+          <div class="creator__avatar creator__avatar--ai" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="34" height="34"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 10c0-2.2 1.8-4 4-4h12c2.2 0 4 1.8 4 4v7c0 2.2-1.8 4-4 4h-6l-6 5v-5c-1.7-.5-3-2-3-4v-7z"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/><circle cx="20" cy="14" r="1.6" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M12 18.5c1.3.8 2.6 1.2 4 1.2s2.7-.4 4-1.2"/></svg>
+          </div>
+          <div class="creator__info">
+            <span class="creator__role">AI-ассистент</span>
+            <h3 class="creator__name">DeepSeek</h3>
+            <p class="card__text">Искусственный интеллект DeepSeek помог разобраться с запуском сервера, установить MetaMod, SourceMod, PTaH, плагины скинов и анти-чит, настроить админ-панель и сверстать этот сайт.</p>
+            <div class="creator__links">
+              <a class="btn btn--sm btn--ghost" href="https://www.deepseek.com/" target="_blank" rel="noopener">deepseek.com ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="github-banner card reveal">
+        <div class="github-banner__icon" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="30" height="30"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </div>
+        <div>
+          <h3 class="card__title">Проект на GitHub</h3>
+          <p class="card__text">Исходники сайта и серверные проекты — в открытом доступе. Смотри обновления и присоединяйся.</p>
+        </div>
+        <a class="btn btn--primary" href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">Открыть GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="logo logo--footer">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="22" height="22"><circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 2v8M16 22v8M2 16h8M22 16h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+      </span>
+      <span class="logo__text">RELO <b>CS:GO</b></span>
+    </div>
+    <p class="footer__copy">© 2026 RELO CS:GO · Сделано &amp;MiKoZz! и DeepSeek</p>
+    <div class="footer__links">
+      <a href="#server">Сервер</a>
+      <a href="#connect">Подключение</a>
+      <a href="#donate">Донат</a>
+      <a href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
