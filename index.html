@@ -24,6 +24,8 @@
       <a href="#server" class="nav__link">Сервер</a>
       <a href="#connect" class="nav__link">Подключение</a>
       <a href="#donate" class="nav__link">Донат</a>
+      <a href="#account" class="nav__link">Профиль</a>
+      <a href="#bans" class="nav__link">Баны</a>
       <a href="#creator" class="nav__link">Создатель</a>
       <a href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener" class="nav__link nav__link--gh">
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -275,6 +277,26 @@
             </div>
           </div>
 
+          <div class="card sidecard">
+            <h3 class="card__title">Чат и связь</h3>
+            <p class="card__text">В игре введи <code>!info</code> — покажет адреса, сайт и полезные команды. Новости и обновления — в Telegram.</p>
+            <div class="addrlist">
+              <div class="addr">
+                <span>Telegram</span>
+                <code>t.me/csgoRelo</code>
+                <button class="copy-btn" data-copy="https://t.me/csgoRelo" data-copy-label="Ссылка скопирована">Копировать</button>
+              </div>
+            </div>
+            <div class="sidecard__actions">
+              <a class="btn btn--sm btn--primary" href="https://t.me/csgoRelo" target="_blank" rel="noopener">Открыть Telegram ↗</a>
+            </div>
+            <ul class="checklist sidecard__list">
+              <li><code>!ws</code>, <code>!knife</code>, <code>!gloves</code>, <code>!nametag</code> — скины, ножи и перчатки</li>
+              <li><code>!info</code> — адреса сервера, сайт и команды</li>
+              <li><code>!admin</code> — админ-меню (для админов)</li>
+            </ul>
+          </div>
+
           <div class="card sidecard sidecard--warn">
             <h3 class="card__title">Если не заходит</h3>
             <ul class="checklist checklist--warn">
@@ -355,13 +377,138 @@
           <p class="card__text">Напиши создателю сервера — укажи свой игровой ник, выбранную роль и удобный способ связи. Оплата и выдача роли происходят вручную, без автоматических списаний.</p>
         </div>
         <div class="donate-contact__actions">
-          <a class="btn btn--primary" href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">Написать на GitHub ↗</a>
+          <a class="btn btn--primary" href="https://t.me/csgoRelo" target="_blank" rel="noopener">Написать в Telegram ↗</a>
+          <a class="btn btn--ghost" href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">GitHub ↗</a>
           <span class="or">или</span>
           <span class="nick-chip">в игре: <b>&amp;MiKoZz!</b></span>
         </div>
       </div>
 
       <p class="donate-note">Донат — добровольная поддержка сервера. Цены и состав ролей могут меняться; актуальные условия уточняй у создателя.</p>
+    </div>
+  </section>
+
+  <!-- ================= ACCOUNT / BANS ================= -->
+  <section class="section section--alt" id="account">
+    <div class="container">
+      <div class="section__head reveal">
+        <span class="section__kicker">Личный кабинет</span>
+        <h2 class="section__title">Профиль и баны</h2>
+        <p class="section__lead">Войди в аккаунт RELO, привяжи игровой ник, посмотри свой профиль и список банов сервера.</p>
+      </div>
+
+      <div class="account">
+        <div class="card account__auth reveal" id="auth-card">
+          <div id="auth-guest">
+            <div class="auth-tabs" role="tablist" aria-label="Вход или регистрация">
+              <button class="auth-tab is-active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Вход</button>
+              <button class="auth-tab" type="button" data-auth-tab="register" role="tab" aria-selected="false">Регистрация</button>
+            </div>
+
+            <div class="auth-oauth">
+              <button class="oauth-btn oauth-btn--google" type="button" data-oauth="Google">
+                <span class="oauth-btn__mark" aria-hidden="true">G</span> Войти через Google
+              </button>
+              <button class="oauth-btn oauth-btn--apple" type="button" data-oauth="Apple">
+                <span class="oauth-btn__mark" aria-hidden="true">●</span> Войти через Apple
+              </button>
+              <button class="oauth-btn oauth-btn--proton" type="button" data-oauth="Proton">
+                <span class="oauth-btn__mark" aria-hidden="true">P</span> Войти через Proton
+              </button>
+              <p class="auth-note">Google, Apple и Proton требуют OAuth-ключей и серверной части — на статичном сайте эти кнопки пока не активны. Ниже — свой вход по логину и паролю (подойдёт и почта Proton).</p>
+            </div>
+
+            <div class="auth-divider"><span>или свой логин и пароль</span></div>
+
+            <form class="auth-form" id="form-login" novalidate>
+              <label class="field">
+                <span>Логин или Email</span>
+                <input type="text" name="login" autocomplete="username" placeholder="mikozz или you@proton.me" required>
+              </label>
+              <label class="field">
+                <span>Пароль</span>
+                <input type="password" name="password" autocomplete="current-password" placeholder="••••••••" required>
+              </label>
+              <p class="form-msg" id="login-msg" role="alert"></p>
+              <button class="btn btn--primary btn--full" type="submit">Войти</button>
+            </form>
+
+            <form class="auth-form" id="form-register" hidden novalidate>
+              <label class="field">
+                <span>Логин или Email</span>
+                <input type="text" name="login" autocomplete="username" placeholder="mikozz или you@proton.me" required>
+              </label>
+              <label class="field">
+                <span>Игровой ник в CS:GO</span>
+                <input type="text" name="nick" maxlength="32" placeholder="например, &amp;MiKoZz!" required>
+              </label>
+              <label class="field">
+                <span>Пароль</span>
+                <input type="password" name="password" autocomplete="new-password" placeholder="минимум 6 символов" required>
+              </label>
+              <label class="field">
+                <span>Повтори пароль</span>
+                <input type="password" name="password2" autocomplete="new-password" placeholder="ещё раз" required>
+              </label>
+              <p class="form-msg" id="register-msg" role="alert"></p>
+              <button class="btn btn--primary btn--full" type="submit">Создать аккаунт</button>
+            </form>
+            <p class="auth-foot">Аккаунт хранится только в этом браузере (localStorage) и не является серверной авторизацией. Пароль хешируется в браузере и никуда не отправляется.</p>
+          </div>
+
+          <div id="auth-user" hidden>
+            <div class="profile-head">
+              <div class="profile-avatar" id="profile-avatar" aria-hidden="true">R</div>
+              <div class="profile-head__text">
+                <span class="profile-role" id="profile-role">Игрок</span>
+                <h3 class="profile-login" id="profile-login">—</h3>
+                <p class="profile-mail" id="profile-email"></p>
+              </div>
+            </div>
+            <dl class="profile-facts">
+              <div><dt>Игровой ник</dt><dd id="profile-nick">—</dd></div>
+              <div><dt>Статус на сервере</dt><dd id="profile-status">—</dd></div>
+              <div><dt>Бан</dt><dd id="profile-ban">—</dd></div>
+              <div><dt>Аккаунт создан</dt><dd id="profile-created">—</dd></div>
+            </dl>
+            <form class="auth-form profile-form" id="form-nick" novalidate>
+              <label class="field">
+                <span>Игровой ник</span>
+                <input type="text" name="nick" maxlength="32" placeholder="Твой ник в CS:GO" required>
+              </label>
+              <p class="form-msg" id="nick-msg" role="alert"></p>
+              <div class="profile-actions">
+                <button class="btn btn--primary btn--sm" type="submit">Сохранить ник</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="btn-logout">Выйти</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="nick-lookup">
+            <h3 class="card__title">Профиль по игровому нику</h3>
+            <p class="card__text">Введи ник — покажем, играет ли человек сейчас, есть ли у него бан и какая у него роль.</p>
+            <form class="nick-lookup__form" id="form-lookup" novalidate>
+              <input type="text" id="lookup-nick" name="nick" maxlength="32" placeholder="Ник в CS:GO" autocomplete="off">
+              <button class="btn btn--ghost btn--sm" type="submit">Найти</button>
+            </form>
+            <div class="nick-result" id="nick-result" hidden></div>
+          </div>
+        </div>
+
+        <div class="card account__bans reveal" id="bans">
+          <div class="bans-head">
+            <div>
+              <h3 class="card__title">Баны сервера</h3>
+              <p class="card__text">Список обновляется автоматически с сервера по MQTT.</p>
+            </div>
+            <span class="bans-count" id="bans-count">—</span>
+          </div>
+          <input class="bans-search" id="bans-search" type="search" placeholder="Поиск по нику, IP, причине…" autocomplete="off" aria-label="Поиск по банам">
+          <ul class="banlist" id="banlist">
+            <li class="banlist__empty">Данные о банах появятся, когда на сервере будут баны.</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -382,6 +529,7 @@
             <h3 class="creator__name">&amp;MiKoZz!</h3>
             <p class="card__text">Идейный вдохновитель и хозяин RELO CS:GO: придумал сервер, собрал и настроил его, тестирует режимы и плагины, ведёт проект и остаётся на связи с игроками.</p>
             <div class="creator__links">
+              <a class="btn btn--sm btn--primary" href="https://t.me/csgoRelo" target="_blank" rel="noopener">Telegram ↗</a>
               <a class="btn btn--sm btn--ghost" href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">GitHub профиль ↗</a>
             </div>
           </div>
@@ -430,10 +578,17 @@
       <a href="#server">Сервер</a>
       <a href="#connect">Подключение</a>
       <a href="#donate">Донат</a>
+      <a href="#account">Профиль</a>
+      <a href="#bans">Баны</a>
+      <a href="https://t.me/csgoRelo" target="_blank" rel="noopener">Telegram</a>
       <a href="https://github.com/viktor1220xx-ai" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
 </footer>
+
+<button class="to-top" id="to-top" type="button" aria-label="Наверх" title="Наверх">
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
